@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Sinosters — Born of a Sin</title>
+<meta name="description" content="Sinosters: a 16-bit monster-catching adventure. The monsters were born because of a sin — now carry them home." />
+<meta name="theme-color" content="#1b1035" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icon-192.png" type="image/png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+</head>
+<body>
+<div id="gameRoot">
+  <canvas id="game" width="960" height="540" aria-label="Sinosters game world"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hudLeft"><span id="locName">Luma Village</span><span id="badgeRow" title="Confession Shards">◆ 0/7</span></div>
+    <div id="hudRight">
+      <span id="moneyHud">◆ 500</span>
+      <button id="btnMapHud" class="hudBtn" title="Map (M)">🗺</button>
+      <button id="btnMusic" class="hudBtn" title="Music on/off">♪</button>
+      <button id="btnSaveHud" class="hudBtn" title="Save now">💾</button>
+      <button id="btnMenuHud" class="hudBtn" title="Menu (Esc)">☰</button>
+    </div>
+  </div>
+  <div id="objectiveBar" class="hidden"><span id="objectiveText"></span></div>
+  <div id="saveTag" class="hidden">✓ Autosaved</div>
+  <div id="contextPrompt" class="hidden">E</div>
+
+  <!-- Touch controls -->
+  <div id="touchControls" class="hidden">
+    <div id="joystick"><div id="stick"></div></div>
+    <div id="touchBtns">
+      <button id="btnCapTouch" class="tBtn cap">◉<small>CATCH</small></button>
+      <button id="btnATouch" class="tBtn a">A</button>
+      <button id="btnBTouch" class="tBtn b">B</button>
+    </div>
+  </div>
+
+  <!-- Title -->
+  <section id="titleScreen">
+    <div class="titleArt"></div>
+    <div class="titleInner">
+      <div class="logoTop">THE MONSTERS WERE BORN BECAUSE OF A SIN</div>
+      <h1 class="logo">SINOSTERS</h1>
+      <div class="logoSub">A 16-BIT WARDEN ADVENTURE · 72 SINOSTERS · 7 TEMPLES · 1 BROKEN MIRROR</div>
+      <div class="titleBtns">
+        <button id="btnContinue" class="bigBtn primary hidden">▶ CONTINUE<span id="continueInfo"></span></button>
+        <button id="btnNew" class="bigBtn">★ NEW GAME</button>
+      </div>
+      <div class="titleFoot">
+        <span>⌨ WASD/Arrows move · E talk · Shift run · Space throw</span>
+        <span>📱 Touch joystick &amp; buttons on mobile</span>
+        <span>💾 Autosaves constantly — close anytime and pick up where you left off</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner select -->
+  <section id="partnerScreen" class="hidden">
+    <div class="panel partnerPanel">
+      <div id="partnerIntro" class="typeHead"></div>
+      <h2>CHOOSE YOUR CONFESSION PARTNER</h2>
+      <div id="partnerCards" class="partnerCards"></div>
+      <div class="hintLine">The partner rides on your shoulder as you travel — and grows up beside you.</div>
+    </div>
+  </section>
+
+  <!-- Dialog -->
+  <div id="dialogBox" class="hidden">
+    <div id="dialogSpeaker"></div>
+    <div id="dialogText"></div>
+    <div id="dialogNext">▼</div>
+  </div>
+  <div id="choiceBox" class="hidden"></div>
+
+  <!-- Capture UI -->
+  <div id="captureUI" class="hidden">
+    <div id="captureInfo"><span id="capName"></span><span id="capHint">Feed it a berry, watch the ring… throw when the ring is smallest!</span></div>
+    <div id="captureBtns">
+      <button id="btnBerry" class="capBtn">🫐 Berry <span id="berryCount"></span></button>
+      <button id="btnThrow" class="capBtn primary">◉ THROW ORB</button>
+      <button id="btnCapRun" class="capBtn">Run</button>
+    </div>
+  </div>
+
+  <!-- Battle -->
+  <section id="battleScreen" class="hidden">
+    <div class="battleSky"></div>
+    <div class="fighter enemyBox"><div id="bgNamePlate" class="namePlate"></div><div class="hpOuter"><div id="bgHpTag" class="hpTag">Lv 0</div><div class="hpBar"><div id="bgHpFill" class="hpFill"></div></div><div id="bgHpText" class="hpText"></div></div></div>
+    <img id="bgSprite" class="battleSprite enemySprite" alt="Enemy Sinoster" />
+    <img id="playerSpriteImg" class="battleSprite playerSprite" alt="Your Sinoster" />
+    <div class="fighter playerBox"><div id="pgNamePlate" class="namePlate"></div><div class="hpOuter"><div id="pgHpTag" class="hpTag">Lv 0</div><div class="hpBar"><div id="pgHpFill" class="hpFill"></div></div><div id="pgHpText" class="hpText"></div></div></div>
+    <div id="battleMsg"></div>
+    <div id="battleMenu">
+      <div id="battleText" class="battleText"></div>
+      <div id="battleBtns">
+        <button data-bact="fight" class="bact primary">⚔ FIGHT</button>
+        <button data-bact="party" class="bact">↔ SINOSTERS</button>
+        <button data-bact="bag" class="bact">🎒 BAG</button>
+        <button data-bact="run" class="bact">➥ RUN</button>
+      </div>
+      <div id="moveBtns" class="hidden"></div>
+      <div id="battlePartyList" class="hidden"></div>
+      <div id="battleBagList" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menuScreen" class="hidden">
+    <div class="panel menuPanel">
+      <div class="menuHead"><h2 id="menuTitle">WARDEN MENU</h2><button id="btnCloseMenu" class="hudBtn">✕</button></div>
+      <div class="menuTabs">
+        <button data-tab="party" class="mtab active">Party</button>
+        <button data-tab="dex" class="mtab">Sinodex</button>
+        <button data-tab="bag" class="mtab">Bag</button>
+        <button data-tab="map" class="mtab">Map</button>
+        <button data-tab="quests" class="mtab">Story</button>
+        <button data-tab="save" class="mtab">Save</button>
+      </div>
+      <div id="menuContent"></div>
+    </div>
+  </section>
+
+  <!-- Shop -->
+  <section id="shopScreen" class="hidden">
+    <div class="panel shopPanel">
+      <div class="menuHead"><h2 id="shopTitle">SHOP</h2><span id="shopMoney"></span><button id="btnCloseShop" class="hudBtn">✕</button></div>
+      <div id="shopList"></div>
+    </div>
+  </section>
+
+  <!-- Generic modal -->
+  <div id="modal" class="hidden"><div class="panel modalPanel"><h3 id="modalTitle"></h3><div id="modalBody"></div><div id="modalBtns"></div></div></div>
+
+  <div id="toasts"></div>
+  <div id="fadeOut"></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
