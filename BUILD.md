@@ -1,69 +1,47 @@
-# Building Sinosters — APK (Android) & EXE (Windows)
+# Building Sinosters for Windows
 
-One codebase, three targets: **Android APK** (Capacitor), **Windows EXE** (Electron), and **web/PWA**.
+Sinosters ships as a **Windows desktop app** (Electron) — plus a web/PWA build you can
+play in any browser or install in Chrome/Edge on Windows.
 
-## Easiest way: download the prebuilt artifacts
+## Easiest way: download the prebuilt EXE
 
 Every push runs [`.github/workflows/build-apps.yml`](.github/workflows/build-apps.yml) on GitHub:
 
-1. Repo → **Actions** tab → latest **Build Sinosters apps** run
-2. **Artifacts** section:
-   - `Sinosters-Android-APK` → unzip → `app-debug.apk` (ready to install on Android)
-   - `Sinosters-Windows-EXE` → unzip → `Sinosters Setup <version>.exe` (installer) and
-     `Sinosters <version>.exe` (portable, runs without installing)
+1. Repo → **Actions** tab → latest **Build Sinosters Windows EXE** run
+2. **Artifacts** → download **`Sinosters-Windows-EXE`**
+3. Unzip, then run either:
+   - `Sinosters Setup …exe` — installer (creates Start Menu + desktop shortcuts), or
+   - `Sinosters …exe` — portable version, runs without installing
 
-## Build locally
+## Build it yourself (Windows)
 
-Prereqs for both: [Node.js 22+](https://nodejs.org). Then from the repo root:
+Prereq: [Node.js 22+](https://nodejs.org). From the repo root:
 
 ```bash
 npm ci
+npm run dist:win          # installer + portable EXE in release/
+npm run dist:win:portable # portable EXE only
 ```
 
-### Windows (.exe) — installer + portable
-
-```bash
-npm run dist:win
-```
-
-Output in `release/`. (`npm run dist:win:portable` builds only the portable exe;
-`npm run dist:mac` / `dist:linux` also exist.) To just run the desktop app in dev:
+To run the desktop app in dev mode instead of packaging it:
 
 ```bash
 npm run electron:dev
 ```
 
-### Android (.apk)
-
-Prereqs: **JDK 17** and the **Android SDK** (easiest: [Android Studio](https://developer.android.com/studio),
-then open the `android/` folder — or let it install the SDK for you).
-
-```bash
-npm run build
-npx cap sync android
-npm run apk:debug        # → android/app/build/outputs/apk/debug/app-debug.apk
-```
-
-`assembleDebug` produces an APK signed with the debug key — fully installable for playing/testing.
-For a store-style signed release, create a keystore, fill `storePassword`/`keyAlias`/`keyPassword`
-under `signingConfigs` in `android/app/build.gradle` (or use env vars in CI), then:
-
-```bash
-cd android && ./gradlew assembleRelease   # → app/build/outputs/apk/release/
-```
-
-### Web / PWA (also works great on Windows)
+## Web / PWA version (also on Windows)
 
 ```bash
 npm run dev     # play in browser at http://localhost:5173
 npm run build   # static build in dist/
 ```
 
-Serve `dist/` anywhere, or open it in Chrome/Edge and choose **Install** to get Sinosters as a
-Windows desktop-style app.
+Serve `dist/` anywhere, or open the served page in Chrome/Edge and choose **Install**
+to get Sinosters as a desktop-style Windows app.
 
 ## Saves & autosave
 
-The game autosaves to `localStorage` constantly (and shows a ✓ Autosaved tag). Saves are
-per-device/app: the phone APK, the Windows EXE and the browser each keep their own. To carry a
-journey between them: **Menu → Save → Export save file**, then **Import save file** in the other app.
+The game autosaves to `localStorage` constantly (and shows a ✓ Autosaved tag) — closing
+the app anytime is safe, and **Continue** on the title screen resumes your journey.
+The Windows app and the browser keep separate saves; to carry a journey between them use
+**Menu → Save → Export save file**, then **Import save file** in the other version.

@@ -1,4 +1,4 @@
-name: Build Sinosters apps (APK + Windows)
+name: Build Sinosters Windows EXE
 
 on:
   push:
@@ -9,43 +9,6 @@ permissions:
   contents: read
 
 jobs:
-  android-apk:
-    name: Android APK
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-      - name: Install Android SDK 35 (runner's preinstalled SDK)
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          sdkmanager --version
-          yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses >/dev/null 2>&1 || true
-          sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
-      - name: Install JS dependencies
-        run: npm ci
-      - name: Build web game
-        run: npm run build
-      - name: Sync into Android project
-        run: npx cap sync android
-      - name: Build debug APK (installable)
-        working-directory: android
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: Sinosters-Android-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-
   windows-exe:
     name: Windows EXE
     runs-on: windows-latest

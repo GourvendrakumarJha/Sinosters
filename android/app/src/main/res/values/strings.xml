@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">Sinosters</string>
-    <string name="title_activity_main">Sinosters</string>
-    <string name="package_name">com.sinosters.game</string>
-    <string name="custom_url_scheme">com.sinosters.game</string>
-</resources>

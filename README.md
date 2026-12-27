@@ -31,7 +31,7 @@ Guardians out — because *"a shadow cannot be beaten. It can only be carried."*
 - **Chiptune soundtrack + SFX** (procedural WebAudio, no audio files) — overworld & battle themes
 - **Autosave everywhere**: every few seconds, at every catch/battle/heal/temple, and when the app
   closes. The title screen shows your progress — **Continue** picks up exactly where you left off.
-  Export/import your save file from Menu → Save to move between phone, Windows and web.
+  Export/import your save file from Menu → Save to move between the Windows app and the web version.
 
 ## Controls
 
@@ -43,22 +43,20 @@ Guardians out — because *"a shadow cannot be beaten. It can only be carried."*
 | Catch wild Sinoster | `F` near one, then `Space` to throw, `B`/`F` berry — or click buttons | **CATCH** button; in capture: Berry / THROW ORB |
 | Map / Menu | `M` / `Esc` | 🗺 / ☰ in the top bar |
 
-## Get the apps 📱🪟
+## Get the Windows app 🪟
 
-This one codebase ships as **Android APK**, **Windows EXE** and **web/PWA**:
+Sinosters is a **Windows desktop app** (Electron), with a web/PWA version that runs
+from the same codebase:
 
-### APK & Windows EXE (prebuilt by GitHub Actions)
-1. Open this repo's **Actions** tab → open the latest **“Build Sinosters apps”** run
-2. Under **Artifacts**, download **`Sinosters-Android-APK`** (the `.apk`) and/or
-   **`Sinosters-Windows-EXE`** (installer + portable `.exe`)
-3. Android: allow “install from unknown sources” for your browser/files app, then open the APK.
-   Windows: run `Sinosters Setup …exe` (or the portable exe — no install needed).
+### Windows EXE (prebuilt by GitHub Actions)
+1. Open this repo's **Actions** tab → open the latest **“Build Sinosters Windows EXE”** run
+2. Under **Artifacts**, download **`Sinosters-Windows-EXE`**
+3. Unzip it and run `Sinosters Setup …exe` (installer) — or the portable `.exe`, no install needed.
 
-### Build them yourself
-See **[BUILD.md](BUILD.md)** — Windows: `npm run dist:win` · Android: `npm run apk:debug`
-(needs JDK 17 + Android SDK / Android Studio). Web: `npm run dev` to play instantly, or
-`npm run build` and serve `dist/` — on Windows you can also **Install** it as a PWA from
-Chrome/Edge's address bar.
+### Build it yourself
+See **[BUILD.md](BUILD.md)** — `npm run dist:win` makes the installer + portable EXE.
+Or play instantly in a browser with `npm run dev`, or **Install** the web version as a
+PWA from Chrome/Edge's address bar on Windows.
 
 ## Project structure
 
@@ -69,9 +67,8 @@ src/world.js          Avelia generation (168×122): towns, roads, lake, forests,
 src/sprites.js        procedural 16-bit monster / hero / tile sprites
 src/audio.js          chiptune music + SFX engine (WebAudio)
 src/main.js           game loop, overworld, capture, battle, menus, autosave, quests
-electron/             Windows (and macOS/Linux) desktop wrapper
-android/              Capacitor Android project (APK source)
-.github/workflows/    CI that builds the APK + Windows EXE artifacts
+electron/             Windows desktop wrapper (Electron)
+.github/workflows/    CI that builds the Windows EXE artifact
 ```
 
 > Sinosters is an original fan-made-style tribute. Mechanics are inspired by
